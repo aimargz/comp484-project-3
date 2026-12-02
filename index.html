@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A timed typing test with live feedback, words per minute, and your three fastest finishes.">
+    <meta name="theme-color" content="#d00d2d">
+    <title>Typing Desk | Timed Typing Test</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#typing-test">Skip to typing test</a>
+    <header class="masthead page-width">
+        <a class="wordmark" href="./" aria-label="Typing Desk home">
+            <span class="key-mark" aria-hidden="true">t<span>_</span></span>
+            Typing Desk
+        </a>
+        <span class="header-note">COMP 484 <span aria-hidden="true">/</span> PROJECT 03</span>
+    </header>
+
+    <main class="page-width" id="typing-test">
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">TIMED TYPING TEST</p>
+            <h1 id="page-title">How fast can you type?</h1>
+            <p>Type the passage exactly. The clock starts with your first character.</p>
+        </section>
+
+        <div class="desk-layout">
+            <section class="test-area" aria-label="Typing workspace">
+                <div class="metrics" aria-label="Current test statistics">
+                    <div class="metric clock-metric" id="clock">
+                        <h2 class="metric-label" id="timer-label">TIME ELAPSED <span class="clock-unit">MIN : SEC : 1/100</span></h2>
+                        <span class="timer" role="timer" aria-labelledby="timer-label" aria-live="off">00:00:00</span>
+                    </div>
+                    <div class="metric">
+                        <h2 class="metric-label" title="Words per minute, shown after the first second.">SPEED</h2>
+                        <p><span id="wpm">0</span><span class="metric-unit"> WPM</span></p>
+                    </div>
+                    <div class="metric">
+                        <h2 class="metric-label">MISTAKES</h2>
+                        <p id="errors">0</p>
+                    </div>
+                </div>
+
+                <div class="typing-card">
+                    <div class="passage-heading">
+                        <h2 class="section-label" id="passage-label">Passage</h2>
+                        <div class="motion-control">
+                            <label for="typing-motion">Motion</label>
+                            <select id="typing-motion">
+                                <option value="both">Lamp + letters</option>
+                                <option value="lamp">Lamp hop</option>
+                                <option value="keys">Letter bounce</option>
+                                <option value="off">Off</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="origin-text" data-mode="both" aria-labelledby="passage-label">
+                        <div class="lamp-position" id="desk-lamp" aria-hidden="true">
+                            <div class="lamp-art">
+                                <span class="lamp-glow"></span>
+                                <span class="lamp-base"></span>
+                                <span class="lamp-arm lamp-arm-lower"></span>
+                                <span class="lamp-arm lamp-arm-upper"></span>
+                                <span class="lamp-joint"></span>
+                                <span class="lamp-shade"></span>
+                            </div>
+                        </div>
+                        <p></p>
+                    </div>
+
+                    <div class="input-heading">
+                        <label class="section-label" for="test-area">Type here</label>
+                        <span class="state-label" id="state-label">Ready</span>
+                    </div>
+                    <p class="sr-only" id="typing-help">Type the passage above exactly. The timer starts automatically. Correct mistakes with Backspace. Pasting and dropping text are disabled.</p>
+                    <div class="test-wrapper" data-state="ready">
+                        <textarea id="test-area" name="typing-test" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-describedby="typing-help status" placeholder="Start typing here..."></textarea>
+                    </div>
+
+                    <div class="progress-meta">
+                        <span id="progress-label">0 / 0 characters matched</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <progress id="progress" value="0" max="100" aria-label="Passage completion">0%</progress>
+
+                    <div class="meta">
+                        <p id="status" role="status" aria-live="polite" aria-atomic="true">Start typing to begin.</p>
+                        <button id="reset" type="button"><span aria-hidden="true">↻</span> Start Over</button>
+                    </div>
+                </div>
+                <p class="workspace-note">Backspace corrects your text without adding mistakes. Pasting is disabled.</p>
+            </section>
+
+            <aside class="scores-panel" aria-labelledby="scores-heading">
+                <h2 id="scores-heading">Top 3 times</h2>
+                <ol id="high-scores" aria-label="Top three fastest scores"></ol>
+                <p class="empty-scores" id="empty-scores">Finish a test to record your first score.</p>
+                <p class="storage-note" id="storage-note">Scores are saved in this browser.</p>
+                <div class="score-divider"></div>
+                <h3 class="section-label">BORDER COLORS</h3>
+                <ul class="tips">
+                    <li><span class="legend-dot gray"></span> Ready</li>
+                    <li><span class="legend-dot blue"></span> Matching</li>
+                    <li><span class="legend-dot red"></span> Typo to fix</li>
+                    <li><span class="legend-dot green"></span> Complete</li>
+                </ul>
+                <p class="score-footnote">Passage lengths vary. Compare WPM as well as time.</p>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="page-width footer"><span>Typing Desk · Timed Typing Test</span><span>COMP 484 · Project 3</span></footer>
+    <noscript><p class="noscript-message">Enable JavaScript to use the typing timer and save scores.</p></noscript>
+</body>
+</html>
